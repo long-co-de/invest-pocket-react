@@ -32,6 +32,20 @@ The interface uses a calm, compact product aesthetic that can be adapted to othe
 
 Design tokens are defined as CSS variables in `src/index.css`, making it straightforward to create a new theme without changing the React components.
 
+## Reusable UI system
+
+The repository now includes a shadcn-style local component layer. Components live in `src/components/ui` and are intentionally source-owned, so another React codebase can copy, adapt, and version them without depending on a black-box package.
+
+```jsx
+import { Button, Card, SegmentedControl } from "./src/components";
+```
+
+Available primitives include `Button`, `Card`, `IconButton`, `Input`, `Field`, `Select`, `SelectMultiple`, `Combobox`, `MultiSelect`, `MultiSelectCombobox`, `SegmentedControl`, `Tabs`, `Badge`, `Dialog`, `DropdownMenu`, `Calendar`, `DatePicker`, `CommandPalette`, `Accordion`, `Alert`, `Progress`, `Skeleton`, `Avatar`, `Tooltip`, and more. `components.json` documents the aliases and token entry point, while `src/design-system.js` provides a stable barrel export for consumers that want to import the design system as a unit.
+
+## Component documentation page
+
+The running app includes a shadcn-style component gallery. Open the app and choose **Learn** in the sidebar to view live previews, copy-friendly usage snippets, and examples for foundations, forms, selection, overlays, navigation, feedback, status, and calendar components.
+
 ## Run locally
 
 Requires Node.js 18 or later.
@@ -55,9 +69,13 @@ npm run preview  # Preview the production build
 
 ```text
 src/
-├── App.jsx       # UI, state, interactions, and chart generation
-├── index.css     # Design tokens and complete visual system
-└── main.jsx      # React entry point
+├── App.jsx              # UI, state, interactions, and chart generation
+├── components/          # shadcn-style reusable primitives
+│   ├── ui/              # Button, Card, Input, Badge, and controls
+│   └── README.md        # Copy/install guidance
+├── design-system.js     # Public component barrel
+├── index.css            # Design tokens and complete visual system
+└── main.jsx             # React entry point
 ```
 
 ## Contributing
