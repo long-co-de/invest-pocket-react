@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
 import { Icon } from "./icon";
+import { useMobileSheet } from "../../lib/use-mobile-sheet";
 
 function Combobox({ options = [], value, onValueChange, placeholder = "Select an option", className }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const rootRef = useRef(null);
+  const close = () => setOpen(false);
+  const { offset, handlers } = useMobileSheet(open, close);
   const selected = options.find((option) => option.value === value);
   const filtered = options.filter((option) => option.label.toLowerCase().includes(query.toLowerCase()));
 
@@ -23,7 +26,8 @@ function Combobox({ options = [], value, onValueChange, placeholder = "Select an
         <span>{selected?.label || placeholder}</span><Icon name="chevronDown" size={16} />
       </button>
       {open && (
-        <div className="ui-combobox-popover">
+        <><div className="ui-mobile-sheet-backdrop" aria-hidden="true" onClick={close} /><div className="ui-combobox-popover" style={{ "--ui-sheet-offset": `${offset}px` }}>
+          <div className="ui-mobile-sheet-handle" {...handlers} aria-hidden="true"><span /></div>
           <input autoFocus className="ui-combobox-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search options…" aria-label="Search options" />
           <div className="ui-combobox-options" role="listbox">
             {filtered.length ? filtered.map((option) => (
@@ -32,7 +36,7 @@ function Combobox({ options = [], value, onValueChange, placeholder = "Select an
               </button>
             )) : <span className="ui-combobox-empty">No results found.</span>}
           </div>
-        </div>
+        </div></>
       )}
     </div>
   );
