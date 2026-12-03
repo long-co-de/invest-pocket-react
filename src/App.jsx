@@ -31,7 +31,10 @@ function Icon({ d, extra }) {
 export default function App() {
   const [open, setOpen] = useState(() => typeof window !== "undefined" ? window.innerWidth > 1180 : true);
   const [theme, setTheme] = useState(null); // null = system
-  const [nav, setNav] = useState("Home");
+  const [nav, setNav] = useState(() => {
+    if (typeof window === "undefined") return "Home";
+    return ["/docs", "/components"].includes(window.location.pathname) ? "Learn" : "Home";
+  });
   const [range, setRange] = useState("1W");
   const [series, setSeries] = useState(() => gen("1W"));
   const [op, setOp] = useState("Sell");
@@ -71,6 +74,12 @@ export default function App() {
   }, []);
 
   useEffect(() => { setSeries(gen(range)); }, [range]);
+
+  useEffect(() => {
+    const onPopState = () => setNav(["/docs", "/components"].includes(window.location.pathname) ? "Learn" : "Home");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   const { lo, hi, pathD, chg, chgUp } = useMemo(() => {
     const lo = Math.min(...series) - 0.05;
@@ -126,7 +135,12 @@ export default function App() {
     { label: "Learn", path: null },
   ];
 
-  if (nav === "Learn") return <ComponentsPage onBack={() => setNav("Home")} />;
+  const openDocs = () => {
+    window.history.pushState({}, "", "/docs");
+    setNav("Learn");
+  };
+
+  if (nav === "Learn") return <ComponentsPage onBack={() => { window.history.pushState({}, "", "/"); setNav("Home"); }} />;
 
   return (
     <>
@@ -137,7 +151,7 @@ export default function App() {
           <button className={`press${nav === "Activity" ? " on" : ""}`} aria-label="Activity" title={open ? "" : "Activity"} onClick={() => setNav("Activity")}><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 13l3-4M9 3h6" /></svg><span className="lb">Activity</span></button>
           <button className={`press${nav === "Shop" ? " on" : ""}`} aria-label="Shop" title={open ? "" : "Shop"} onClick={() => setNav("Shop")}><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /></svg><span className="lb">Shop</span></button>
           <button className={`press${nav === "Transfers" ? " on" : ""}`} aria-label="Transfers" title={open ? "" : "Transfers"} onClick={() => setNav("Transfers")}><svg viewBox="0 0 24 24"><path d="M5 9h13l-3-3M19 15H6l3 3" /></svg><span className="lb">Transfers</span></button>
-          <button className={`press${nav === "Learn" ? " on" : ""}`} aria-label="Learn" title={open ? "" : "Learn"} onClick={() => setNav("Learn")}><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2" /><path d="M8 20h8M9 12l2-2 2 1 2-3" /></svg><span className="lb">Learn</span></button>
+          <button className={`press${nav === "Learn" ? " on" : ""}`} aria-label="Learn" title={open ? "" : "Learn"} onClick={openDocs}><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2" /><path d="M8 20h8M9 12l2-2 2 1 2-3" /></svg><span className="lb">Learn</span></button>
           <div className="sp"></div>
           <button className="press" id="col" aria-label={open ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={open} title={open ? "" : "Expand sidebar"} onClick={() => setOpen((o) => !o)}><svg viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" /></svg><span className="lb" id="colt">{open ? "Collapse" : "Expand"}</span></button>
           <button className="press" id="theme" aria-label="Toggle theme" title={open ? "" : "Theme"} onClick={() => setTheme((t) => {
@@ -150,6 +164,7 @@ export default function App() {
           <div className="top">
             <IconButton className="circle press" label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></IconButton>
             <h1>Borussia Dortmund</h1>
+            <Button variant="default" className="docs-link" onClick={openDocs}>UI docs</Button>
             <label className="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.300-4.300" /></svg><Input placeholder="Search" /></label>
             <IconButton className={`circle press${alertOn ? " on" : ""}`} id="bell" label="Price alert" onClick={toggleAlert}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4" /></svg></IconButton>
             <IconButton className={`circle press${saved ? " on" : ""}`} id="mark" label="Save" onClick={() => { const v = !saved; setSaved(v); showToast(v ? "Saved to watchlist" : "Removed from watchlist"); }}><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></svg></IconButton>
