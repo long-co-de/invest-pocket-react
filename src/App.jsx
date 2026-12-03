@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Card, IconButton, Input, SegmentedControl } from "@/components";
+import ComponentsPage from "@/pages/ComponentsPage";
 
 const PX = 3.49;
 const FEE = 1;
@@ -124,6 +125,8 @@ export default function App() {
     { label: "Transfers", path: "M5 9h13l-3-3M19 15H6l3 3" },
     { label: "Learn", path: null },
   ];
+
+  if (nav === "Learn") return <ComponentsPage onBack={() => setNav("Home")} />;
 
   return (
     <>

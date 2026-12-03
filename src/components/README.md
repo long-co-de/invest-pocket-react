@@ -26,6 +26,9 @@ The visual contract lives in `src/index.css`: CSS variables define surfaces, typ
 - `SegmentedControl`, `Tabs`: compact view and filter navigation.
 - `Badge`, `Checkbox`, `Switch`: status and preference controls.
 - `Dialog`, `DropdownMenu`, `Separator`: overlays, action menus, and layout helpers.
+- `Calendar`, `DatePicker`: date selection primitives with mobile-safe picker behavior.
+- `CommandPalette`: keyboard-first command search with `⌘/Ctrl + K` support.
+- `Accordion`, `Alert`, `Progress`, `Skeleton`, `Avatar`, `Tooltip`: common product content and feedback patterns.
 
 ### Select and combobox
 

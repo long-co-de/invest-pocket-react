@@ -17,3 +17,8 @@ export * from "./ui/dropdown-menu";
 export * from "./ui/select-multiple";
 export * from "./ui/multi-select";
 export * from "./ui/multi-select-combobox";
+export * from "./ui/calendar";
+export * from "./ui/date-picker";
+export * from "./ui/command-palette";
+export * from "./ui/accordion";
+export * from "./ui/status";

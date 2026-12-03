@@ -40,7 +40,11 @@ The repository now includes a shadcn-style local component layer. Components liv
 import { Button, Card, SegmentedControl } from "./src/components";
 ```
 
-Available primitives include `Button`, `Card`, `IconButton`, `Input`, `Field`, `SegmentedControl`, and `Badge`. `components.json` documents the aliases and token entry point, while `src/design-system.js` provides a stable barrel export for consumers that want to import the design system as a unit.
+Available primitives include `Button`, `Card`, `IconButton`, `Input`, `Field`, `Select`, `SelectMultiple`, `Combobox`, `MultiSelect`, `MultiSelectCombobox`, `SegmentedControl`, `Tabs`, `Badge`, `Dialog`, `DropdownMenu`, `Calendar`, `DatePicker`, `CommandPalette`, `Accordion`, `Alert`, `Progress`, `Skeleton`, `Avatar`, `Tooltip`, and more. `components.json` documents the aliases and token entry point, while `src/design-system.js` provides a stable barrel export for consumers that want to import the design system as a unit.
+
+## Component documentation page
+
+The running app includes a shadcn-style component gallery. Open the app and choose **Learn** in the sidebar to view live previews, copy-friendly usage snippets, and examples for foundations, forms, selection, overlays, navigation, feedback, status, and calendar components.
 
 ## Run locally
 
