@@ -14,3 +14,6 @@ export * from "./ui/combobox";
 export * from "./ui/tabs";
 export * from "./ui/separator";
 export * from "./ui/dropdown-menu";
+export * from "./ui/select-multiple";
+export * from "./ui/multi-select";
+export * from "./ui/multi-select-combobox";

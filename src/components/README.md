@@ -21,6 +21,8 @@ The visual contract lives in `src/index.css`: CSS variables define surfaces, typ
 - `Card`, `CardHeader`, `CardContent`: consistent surface composition.
 - `IconButton`: accessible circular icon controls.
 - `Input`, `Textarea`, `Select`, `Combobox`, `Field`, `Label`: form controls with labelled, searchable, and action-aware field layouts.
+- `SelectMultiple`: native multiple select that keeps the browser and mobile picker UX.
+- `MultiSelect`, `MultiSelectCombobox`: touch-friendly custom multi-select controls with clear selection actions.
 - `SegmentedControl`, `Tabs`: compact view and filter navigation.
 - `Badge`, `Checkbox`, `Switch`: status and preference controls.
 - `Dialog`, `DropdownMenu`, `Separator`: overlays, action menus, and layout helpers.
@@ -41,6 +43,25 @@ import { Combobox, Select } from "./components";
   onValueChange={setSymbol}
   placeholder="Choose an asset"
 />
+
+<SelectMultiple
+  options={[{ value: "stocks", label: "Stocks" }, { value: "etfs", label: "ETFs" }]}
+  value={assetTypes}
+  onChange={(event) => setAssetTypes([...event.target.selectedOptions].map((option) => option.value))}
+/> 
+
+<MultiSelect
+  options={[{ value: "stocks", label: "Stocks" }, { value: "etfs", label: "ETFs" }]}
+  value={assetTypes}
+  onValueChange={setAssetTypes}
+/>
+
+<MultiSelectCombobox
+  options={assets}
+  value={selectedAssets}
+  onValueChange={setSelectedAssets}
+  placeholder="Search assets"
+/>
 ```
 
 ### Dialog
@@ -52,3 +73,7 @@ import { Combobox, Select } from "./components";
 ```
 
 The original app remains framework-light and dependency-free; no runtime component package is required.
+
+## Mobile behavior
+
+At widths below 760px, controls expand to a minimum 44–48px touch target, cards stack into a single column, dialogs become bottom-safe full-width surfaces, and custom combobox/multi-select menus use fixed bottom sheets. `Select` and `SelectMultiple` remain native controls so iOS and Android can provide their familiar pickers.
