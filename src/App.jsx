@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Button, Card, IconButton, Input, SegmentedControl } from "@/components";
 
 const PX = 3.49;
 const FEE = 1;
@@ -144,11 +145,11 @@ export default function App() {
 
         <main className="panel">
           <div className="top">
-            <button className="circle press" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <IconButton className="circle press" label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></IconButton>
             <h1>Borussia Dortmund</h1>
-            <label className="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.300-4.300" /></svg><input placeholder="Search" /></label>
-            <button className={`circle press${alertOn ? " on" : ""}`} id="bell" aria-label="Price alert" onClick={toggleAlert}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4" /></svg></button>
-            <button className={`circle press${saved ? " on" : ""}`} id="mark" aria-label="Save" onClick={() => { const v = !saved; setSaved(v); showToast(v ? "Saved to watchlist" : "Removed from watchlist"); }}><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></svg></button>
+            <label className="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.300-4.300" /></svg><Input placeholder="Search" /></label>
+            <IconButton className={`circle press${alertOn ? " on" : ""}`} id="bell" label="Price alert" onClick={toggleAlert}><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4" /></svg></IconButton>
+            <IconButton className={`circle press${saved ? " on" : ""}`} id="mark" label="Save" onClick={() => { const v = !saved; setSaved(v); showToast(v ? "Saved to watchlist" : "Removed from watchlist"); }}><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></svg></IconButton>
           </div>
 
           <div className="hero">
@@ -159,9 +160,7 @@ export default function App() {
 
           <div className="chart">
             <div className="hd"><b style={{ fontSize: 15, fontWeight: 600 }}>Price</b>
-              <div className="seg" id="rng">{["1D", "1W", "1M", "1Y"].map((r) => (
-                <button key={r} className={`press${range === r ? " on" : ""}`} data-r={r} onClick={() => setRange(r)}>{r}</button>
-              ))}</div></div>
+              <SegmentedControl className="seg" items={["1D", "1W", "1M", "1Y"]} value={range} onValueChange={setRange} /></div>
             <div className="plot" id="plot">
               <svg ref={svgRef} id="svg" viewBox="0 0 800 230" preserveAspectRatio="none" aria-label="Price chart"
                 onPointerMove={onChartMove} onPointerLeave={() => setTip((t) => ({ ...t, show: false }))}>
@@ -175,20 +174,20 @@ export default function App() {
           </div>
 
           <h2>Portfolio</h2>
-          <div className="card pf">
+          <Card className="card pf">
             <div className="h"><span className="ico">📈</span>Invest Pocket</div>
             <div className="g">
               <span id="val">{eur(held * 3.48)}</span><span id="shares">{held.toFixed(10)}</span><span>€3.48</span>
               <small><span style={{ color: "var(--red)" }}>↘ 0.31%</span> 0.29%</small><small>Shares</small><small>Average price</small>
             </div>
-          </div>
+          </Card>
 
           <h2>Analyst price targets <button className="circle press" id="help" aria-label="About price targets" style={{ width: 36, height: 36 }} onClick={() => setShowNote((s) => !s)}><svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}><circle cx="12" cy="12" r="9" /><path d="M9.800 9.500a2.300 2.300 0 1 1 3.200 2.100c-.7.400-1 .8-1 1.600M12 16.500v.1" /></svg></button></h2>
           <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1.4fr" }}>
-            <div className="card tile"><b style={{ color: "var(--brand)" }}>5.50 €</b>Average price target</div>
-            <div className="card tile"><b style={{ color: "var(--green)" }}>58.73%</b>Potential % to reach target</div>
-            <div className="card"><div style={{ fontSize: 12, color: "var(--muted)" }}>Analyst range</div>
-              <div className="range"><div className="bars"><i style={{ flex: 1, background: "#9B6CF7", borderRadius: "6px 0 0 6px" }}></i><i style={{ flex: 1.2, background: "var(--brand2)", borderRadius: "0 6px 6px 0" }}></i></div><div className="rl"><span>Low 3.10</span><span>High 8.00</span></div></div></div>
+            <Card className="card tile"><b style={{ color: "var(--brand)" }}>5.50 €</b>Average price target</Card>
+            <Card className="card tile"><b style={{ color: "var(--green)" }}>58.73%</b>Potential % to reach target</Card>
+            <Card className="card"><div style={{ fontSize: 12, color: "var(--muted)" }}>Analyst range</div>
+              <div className="range"><div className="bars"><i style={{ flex: 1, background: "#9B6CF7", borderRadius: "6px 0 0 6px" }}></i><i style={{ flex: 1.2, background: "var(--brand2)", borderRadius: "0 6px 6px 0" }}></i></div><div className="rl"><span>Low 3.10</span><span>High 8.00</span></div></div></Card>
           </div>
           <p className={`note${showNote ? " show" : ""}`} id="note">Analysts publish where they expect the price to land in 12 months. The average here is 5.50 €, about 58.73% above today’s price.</p>
         </main>
@@ -217,7 +216,7 @@ export default function App() {
                 <div className="tot"><span>Total Amount</span><span id="t_tot">{eur(calc.tot)}</span></div>
               </div>
               <div className="err" id="err" role="alert">{calc.err}</div>
-              <button className={`go press${op === "Buy" ? " buying" : ""}`} id="go" disabled={calc.disabled} style={{ opacity: calc.disabled ? 0.5 : 1 }} onClick={placeOrder}>Place {op.toLowerCase()} order</button>
+              <Button variant={op === "Buy" ? "success" : "primary"} className={`go press${op === "Buy" ? " buying" : ""}`} id="go" disabled={calc.disabled} style={{ opacity: calc.disabled ? 0.5 : 1 }} onClick={placeOrder}>Place {op.toLowerCase()} order</Button>
             </div>
           ) : (
             <div className="done-v" id="doneV" style={{ display: "flex" }}>
@@ -228,7 +227,7 @@ export default function App() {
                 <button className="opt press"><span className="ic2" style={{ background: "linear-gradient(135deg,#FF7A45,#FFA13D)" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" /></svg></span><span className="t">Trade with lower fees<small>Upgrade your plan</small></span><svg className="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
                 <button className={`opt set press${alertOn ? " on" : ""}`} id="alert" onClick={toggleAlert}><span className="ic2"><svg className="b" width="19" height="19" viewBox="0 0 24 24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4" /></svg></span><span className="t">Set a price alert<small id="alts">{alertOn ? "Alert is on" : "Be the first to act"}</small></span><svg className="ch" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
               </div>
-              <button className="go press" id="done" onClick={() => { setPlaced(false); setShares(held.toFixed(10)); }}>Done</button>
+              <Button variant="primary" className="go press" id="done" onClick={() => { setPlaced(false); setShares(held.toFixed(10)); }}>Done</Button>
             </div>
           )}
         </aside>
