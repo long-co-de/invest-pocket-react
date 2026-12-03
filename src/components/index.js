@@ -22,3 +22,5 @@ export * from "./ui/date-picker";
 export * from "./ui/command-palette";
 export * from "./ui/accordion";
 export * from "./ui/status";
+export * from "./ui/icon";
+export * from "./ui/icon-select";

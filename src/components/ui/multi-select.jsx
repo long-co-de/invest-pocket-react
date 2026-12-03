@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
+import { Icon } from "./icon";
 
 function MultiSelect({ options = [], value = [], onValueChange, placeholder = "Select options", className }) {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ function MultiSelect({ options = [], value = [], onValueChange, placeholder = "S
     <div ref={rootRef} className={cn("ui-multi-select", { "is-open": open }, className)}>
       <button type="button" className="ui-multi-select-trigger" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
         <span className={cn({ "ui-multi-select-placeholder": !selected.length })}>{selected.length ? selected.map((option) => option.label).join(", ") : placeholder}</span>
-        <span className="ui-multi-select-count" aria-label={`${selected.length} selected`}>{selected.length || "⌄"}</span>
+        <span className="ui-multi-select-count" aria-label={`${selected.length} selected`}>{selected.length || <Icon name="chevronDown" size={16} />}</span>
       </button>
       {open && <div className="ui-multi-select-popover" role="group" aria-label={placeholder}>
         {options.map((option) => <label key={option.value} className="ui-multi-select-option"><input type="checkbox" checked={value.includes(option.value)} onChange={() => toggle(option.value)} /><span>{option.label}</span></label>)}

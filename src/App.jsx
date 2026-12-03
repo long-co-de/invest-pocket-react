@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, Card, IconButton, Input, SegmentedControl } from "@/components";
+import { Button, Card, Icon, IconButton, Input, SegmentedControl } from "@/components";
 import ComponentsPage from "@/pages/ComponentsPage";
 
 const PX = 3.49;
@@ -18,14 +18,6 @@ function gen(r) {
   }
   out[out.length - 1] = 3.48;
   return out;
-}
-
-function Icon({ d, extra }) {
-  return (
-    <svg viewBox="0 0 24 24" {...extra}>
-      {d}
-    </svg>
-  );
 }
 
 export default function App() {
@@ -193,7 +185,7 @@ export default function App() {
 
           <h2>Portfolio</h2>
           <Card className="card pf">
-            <div className="h"><span className="ico">📈</span>Invest Pocket</div>
+            <div className="h"><span className="ico"><Icon name="trendingUp" size={19} /></span>Invest Pocket</div>
             <div className="g">
               <span id="val">{eur(held * 3.48)}</span><span id="shares">{held.toFixed(10)}</span><span>€3.48</span>
               <small><span style={{ color: "var(--red)" }}>↘ 0.31%</span> 0.29%</small><small>Shares</small><small>Average price</small>

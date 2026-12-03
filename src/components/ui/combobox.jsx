@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
+import { Icon } from "./icon";
 
 function Combobox({ options = [], value, onValueChange, placeholder = "Select an option", className }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +20,7 @@ function Combobox({ options = [], value, onValueChange, placeholder = "Select an
   return (
     <div ref={rootRef} className={cn("ui-combobox", { "is-open": open }, className)}>
       <button type="button" className="ui-combobox-trigger" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
-        <span>{selected?.label || placeholder}</span><span aria-hidden="true">⌄</span>
+        <span>{selected?.label || placeholder}</span><Icon name="chevronDown" size={16} />
       </button>
       {open && (
         <div className="ui-combobox-popover">

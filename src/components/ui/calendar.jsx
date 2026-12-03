@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { cn } from "../../lib/utils";
+import { Icon } from "./icon";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
@@ -16,7 +17,7 @@ function Calendar({ value, onValueChange, minDate, maxDate, className }) {
 
   return (
     <div className={cn("ui-calendar", className)}>
-      <div className="ui-calendar-header"><button type="button" className="ui-calendar-nav" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>‹</button><strong>{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</strong><button type="button" className="ui-calendar-nav" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>›</button></div>
+      <div className="ui-calendar-header"><button type="button" className="ui-calendar-nav" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><Icon name="chevronLeft" /></button><strong>{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</strong><button type="button" className="ui-calendar-nav" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><Icon name="chevronRight" /></button></div>
       <div className="ui-calendar-grid ui-calendar-weekdays">{WEEKDAYS.map((day) => <span key={day}>{day}</span>)}</div>
       <div className="ui-calendar-grid">{days.map((day, index) => day ? <button key={iso(day)} type="button" className={cn("ui-calendar-day", { selected: value === iso(day), disabled: disabled(iso(day)) })} disabled={disabled(iso(day))} onClick={() => onValueChange?.(iso(day))}>{day}</button> : <span key={`empty-${index}`} />)}</div>
     </div>

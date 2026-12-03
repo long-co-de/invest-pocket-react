@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
+import { Icon } from "./icon";
 
 function MultiSelectCombobox({ options = [], value = [], onValueChange, placeholder = "Search and select", className }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +20,7 @@ function MultiSelectCombobox({ options = [], value = [], onValueChange, placehol
   return (
     <div ref={rootRef} className={cn("ui-combobox ui-multi-select-combobox", { "is-open": open }, className)}>
       <button type="button" className="ui-combobox-trigger" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
-        <span>{selected.length ? `${selected.length} selected` : placeholder}</span><span aria-hidden="true">⌄</span>
+        <span>{selected.length ? `${selected.length} selected` : placeholder}</span><Icon name="chevronDown" size={16} />
       </button>
       {open && <div className="ui-combobox-popover">
         <input autoFocus className="ui-combobox-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search options…" aria-label="Search options" />
